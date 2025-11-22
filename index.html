@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buwa Ice Cream: The Nature Issue Feature</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* BASE STYLES */
+        :root {
+            --color-white: #FDFBF7;        /* Floral White / Cream */
+            --color-dark-brown: #4A3B32;   /* Dark Coffee Brown */
+            --color-medium-brown: #8D6E63; /* Medium Earth Brown */
+            --color-light-brown: #D7CCC8;  /* Pale Brown/Taupe Accent */
+            --color-text-body: #5D4037;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #e2e8f0;
+            margin: 0;
+            padding: 40px 0;
+            font-family: 'Lato', sans-serif;
+            color: var(--color-text-body);
+            line-height: 1.6;
+        }
+
+        /* MAGAZINE CONTAINER - Simulates the paper */
+        .magazine-page {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--color-white);
+            box-shadow: 0 10px 30px rgba(74, 59, 50, 0.1);
+            padding: 60px 80px;
+        }
+
+        /* TYPOGRAPHY & HEADINGS */
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--color-dark-brown);
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        .masthead {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--color-light-brown);
+        }
+
+        .masthead h1 {
+            font-size: 72px;
+            font-weight: 700;
+            font-style: italic;
+            letter-spacing: -2px;
+            margin-bottom: 5px;
+        }
+
+        .masthead .tagline {
+            font-size: 20px;
+            font-weight: 300;
+            color: var(--color-medium-brown);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .section-header {
+            text-align: center;
+            margin: 60px 0 40px;
+        }
+
+        .section-header h2 {
+            font-size: 42px;
+            font-weight: 400;
+            padding-bottom: 10px;
+            display: inline-block;
+            border-bottom: 2px solid var(--color-medium-brown);
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            font-style: italic;
+            color: var(--color-medium-brown);
+            margin: 0;
+        }
+
+        h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--color-medium-brown);
+            padding-left: 15px;
+            display: inline-block;
+        }
+
+        p {
+            margin-bottom: 20px;
+        }
+        
+        /* Drop Cap for opening paragraph */
+        .drop-cap::first-letter {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5em;
+            float: left;
+            line-height: 0.7;
+            margin-right: 15px;
+            color: var(--color-medium-brown);
+            font-style: italic;
+            font-weight: 700;
+        }
+
+        /* LAYOUTS & IMAGES */
+        .grid-layout {
+            display: grid;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .two-column-text {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .image-full-width {
+            width: 100%;
+            /* let the image dictate height so it can be displayed whole */
+            height: auto;
+            margin: 40px 0;
+            overflow: visible; /* allow the whole image to show */
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: block;
+            text-align: center;
+        }
+        .image-full-width img {
+            width: 100%;
+            height: auto; /* preserve aspect ratio and show whole image */
+            object-fit: contain; /* avoid cropping */
+            display: inline-block;
+        }
+
+        .pull-quote {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-style: italic;
+            color: var(--color-dark-brown);
+            margin: 50px 0;
+            padding: 20px;
+            border-top: 2px solid var(--color-light-brown);
+            border-bottom: 2px solid var(--color-light-brown);
+        }
+
+        /* FLAVOR SHOWCASE */
+        .flavor-showcase {
+            /* show two columns on desktop so 4 items form a 2x2 layout */
+            grid-template-columns: repeat(2, 1fr);
+            grid-auto-rows: auto;
+            gap: 30px;
+            text-align: center;
+            align-items: start;
+        }
+
+        /* mobile fallback: single column on narrow screens (kept also by the main responsiveness rule at 950px) */
+        @media (max-width: 600px) {
+            .flavor-showcase {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* Removed .flavor-item .image-wrapper styles */
+        /* Removed .flavor-item img styles */
+        .flavor-item h4 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        /* CHART & TABLES STYLES (from slide deck, adapted for magazine look) */
+        .chart-section {
+            padding: 30px;
+            background: #F8F8F8;
+            border: 1px solid var(--color-light-brown);
+            margin-top: 40px;
+        }
+
+        .chart-legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+        .legend-item { display: flex; align-items: center; gap: 10px; font-size: 16px; }
+        .color-dot { width: 12px; height: 12px; border-radius: 50%; }
+
+        .bar-chart-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .bar-label {
+            width: 20%;
+            text-align: right;
+            padding-right: 10px;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+        }
+        .bar-track {
+            flex-grow: 1;
+            background: #e9e9e9;
+            height: 30px;
+            position: relative;
+            border-radius: 3px;
+        }
+        .bar-fill {
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 8px;
+            font-size: 12px;
+            color: white;
+            border-radius: 3px;
+            transition: width 1s ease-out; /* Added transition for visual appeal */
+        }
+        .fill-buwa { background-color: var(--color-medium-brown); z-index: 2; height: 15px; top: 0px; border-radius: 3px 3px 0 0; }
+        .fill-commercial { background-color: #BCAaa4; z-index: 1; height: 15px; top: 15px; border-radius: 0 0 3px 3px; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+        th {
+            background-color: var(--color-dark-brown);
+            color: var(--color-white);
+            padding: 12px;
+            text-align: left;
+            font-family: 'Lato', sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--color-light-brown);
+            font-size: 18px;
+        }
+        tr:nth-child(even) { background-color: #faf7f5; }
+
+        /* FOOTER / END MARKER */
+        .article-footer {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 50px;
+            border-top: 1px solid var(--color-light-brown);
+            font-style: italic;
+            font-size: 16px;
+            color: var(--color-medium-brown);
+        }
+
+        /* RESPONSIVENESS */
+        @media (max-width: 950px) {
+            .magazine-page {
+                margin: 0 20px;
+                padding: 40px 30px;
+            }
+            .grid-layout {
+                grid-template-columns: 1fr !important;
+                gap: 30px;
+            }
+            .masthead h1 {
+                font-size: 50px;
+            }
+            .section-header h2 {
+                font-size: 32px;
+            }
+            .image-full-width {
+                height: auto;
+            }
+            .bar-label {
+                width: 30%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="magazine-page">
+    
+    <!-- MASTHEAD / COVER TITLE -->
+    <header class="masthead">
+        <p class="tagline">The Nature Issue • Volume 01</p>
+        <h1>Buwa Ice Cream</h1>
+        <p style="font-size: 26px; font-style: italic; color: var(--color-dark-brown); margin-top: 20px;">Scoop the Sprout, Taste the Cloud: A Filipino Delicacy Reimagined.</p>
+    </header>
+
+    <!-- LEAD IMAGE -->
+    <div class="image-full-width">
+        <img src="Logo.jpg" alt="Aesthetic coconut ice cream in a shell, a symbol of natural, healthy dessert.">
+    </div>
+
+    <!-- SECTION 1: INTRODUCTION -->
+    <div class="section-header">
+        <h2>A New Frozen Delicacy</h2>
+        <p>Turning tradition into the future of natural desserts.</p>
+    </div>
+
+    <div class="grid-layout two-column-text">
+        <section>
+            <p class="drop-cap">The purpose of this concept is to propose the introduction of Buwa Ice Cream, a novel frozen dessert that offers a healthier and culturally unique alternative to commercial ice cream brands. We aim to transform a traditional Filipino ingredient, the <strong>buwa</strong> (coconut embryo), into a modern, creamy delight.</p>
+        </section>
+        <section>
+            <p>This product caters directly to health-conscious consumers, modern families, and international tourists seeking desserts made with natural ingredients, authenticity, and local cultural identity. Buwa is perfectly positioned to disrupt the market with its unique textural and nutritional profile.</p>
+        </section>
+    </div>
+
+    <!-- PULL QUOTE -->
+    <blockquote class="pull-quote">
+        "Buwa is the coconut embryo—naturally soft, spongy, and sweet. It is rich in fiber, minerals, and healthy fats."
+    </blockquote>
+
+    <!-- SECTION 2: THE INGREDIENT FEATURE -->
+    <div class="section-header">
+        <h2>The Coconut's Hidden Treasure</h2>
+        <p>Unveiling the secret ingredient for guilt-free indulgence.</p>
+    </div>
+
+    <div class="grid-layout two-column-text">
+        <section>
+            <img src="Raw coconut split.jpg" alt="Artistic photography of a dissected coconut showing the fluffy embryo" style="width: 100%; height: auto; border-radius: 4px; margin-bottom: 20px;">
+        </section>
+        <section>
+            <h3>What makes Buwa special?</h3>
+            <p>While most consumers are familiar with coconut meat and water, the Buwa is the spongy, cotton-like growth found inside mature coconuts. Traditionally a hidden delicacy in the Philippines, it represents pure, unprocessed goodness.</p>
+            <p>Its naturally light, airy texture is ideal for creating a smooth ice cream base without heavy processing or fillers. We blend this nutrient-rich sprout with local milk and minimal natural sweeteners, guaranteeing a dessert that is incredibly smooth and naturally light on the palate.</p>
+        </section>
+    </div>
+
+    <!-- SECTION 3: MARKET & SOLUTION -->
+    <div class="section-header">
+        <h2>Rethinking Dessert</h2>
+        <p>Addressing the artificiality of the mass market.</p>
+    </div>
+
+    <div class="grid-layout two-column-text" style="align-items: center;">
+        <section>
+            <h3>The Problem with Commercial Brands</h3>
+            <ul style="list-style: none; padding-left: 0;">
+                <li style="margin-bottom: 15px;"><i class="fa-solid fa-flask" style="color:var(--color-medium-brown); margin-right: 10px;"></i> <strong>Artificial Additives:</strong> Heavy reliance on flavors, colors, and preservatives.</li>
+                <li style="margin-bottom: 15px;"><i class="fa-solid fa-cubes-stacked" style="color:var(--color-medium-brown); margin-right: 10px;"></i> <strong>Excessive Sweetness:</strong> Overloaded with sugar to mask low-quality ingredients.</li>
+                <li style="margin-bottom: 15px;"><i class="fa-solid fa-industry" style="color:var(--color-medium-brown); margin-right: 10px;"></i> <strong>Lacking Identity:</strong> Mass-produced with no cultural connection or story.</li>
+            </ul>
+        </section>
+        <section>
+            <h3>The Buwa Solution</h3>
+            <ul style="list-style: none; padding-left: 0;">
+                <li style="margin-bottom: 15px;"><i class="fa-solid fa-leaf" style="color:var(--color-dark-brown); margin-right: 10px;"></i> <strong>Natural & Pure:</strong> Main ingredient is pure Buwa, minimal processing.</li>
+                <li style="margin-bottom: 15px;"><i class="fa-solid fa-heart-pulse" style="color:var(--color-dark-brown); margin-right: 10px;"></i> <strong>Healthier Profile:</strong> High fiber, healthy fats, and lower added sugar content.</li>
+                <li style="margin-bottom: 15px;"><i class="fa-solid fa-globe" style="color:var(--color-dark-brown); margin-right: 10px;"></i> <strong>Eco-Conscious:</strong> Served exclusively in eco-friendly cups and packaging.</li>
+            </ul>
+        </section>
+    </div>
+
+    <!-- SECTION 4: FLAVOR SHOWCASE (Images removed) -->
+
+    <div class="section-header">
+        <h2>Palette of Nature</h2>
+        <p>Our initial line of authentic, culturally-inspired flavors.</p>
+    </div>
+
+    <div class="grid-layout flavor-showcase">
+        <div class="flavor-item">
+            <h4>Original Buwa</h4>
+            <p style="font-size: 16px;">The pure, unadulterated taste of the coconut embryo, light, creamy, and subtly sweet.</p>
+        </div>
+        <div class="flavor-item">
+            <h4>Ube-Buwa</h4>
+            <p style="font-size: 16px;">Vibrant purple yam meets the spongy coconut base for a classic Filipino favorite.</p>
+        </div>
+        <div class="flavor-item">
+            <h4>Pandan Buwa</h4>
+            <p style="font-size: 16px;">The aromatic, nutty vanilla of the East, blended perfectly with Buwa's airy texture.</p>
+        </div>
+        <div class="flavor-item">
+            <h4>Chocolate Buwa</h4>
+            <p style="font-size: 16px;">Premium cocoa powder blended with the spongy base for a deep, rich, yet light chocolate.</p>
+        </div>
+    </div>
+
+    <!-- SECTION 5: STRATEGY & INSIGHTS -->
+    <div class="section-header">
+        <h2>Strategic Differentiators</h2>
+        <p>How Buwa carves its own path in the frozen dessert landscape.</p>
+    </div>
+    
+    <div class="chart-section">
+        <h3>Strategy Canvas: Buwa vs. Commercial</h3>
+        <div class="chart-legend">
+            <div class="legend-item"><div class="color-dot" style="background:var(--color-medium-brown)"></div><span>Buwa Ice Cream</span></div>
+            <div class="legend-item"><div class="color-dot" style="background:#BCAaa4"></div><span>Commercial Brands</span></div>
+        </div>
+        
+        <!-- Chart Rows -->
+        <div class="bar-chart-row">
+            <div class="bar-label">Price</div>
+            <div class="bar-track">
+                <div class="bar-fill fill-buwa" style="width: 70%;">High</div>
+                <div class="bar-fill fill-commercial" style="width: 50%;">Med</div>
+            </div>
+        </div>
+         <div class="bar-chart-row">
+            <div class="bar-label">Natural</div>
+            <div class="bar-track">
+                <div class="bar-fill fill-buwa" style="width: 95%;">High</div>
+                <div class="bar-fill fill-commercial" style="width: 30%;">Low</div>
+            </div>
+        </div>
+         <div class="bar-chart-row">
+            <div class="bar-label">Health</div>
+            <div class="bar-track">
+                <div class="bar-fill fill-buwa" style="width: 90%;">High</div>
+                <div class="bar-fill fill-commercial" style="width: 20%;">Low</div>
+            </div>
+        </div>
+         <div class="bar-chart-row">
+            <div class="bar-label">Culture</div>
+            <div class="bar-track">
+                <div class="bar-fill fill-buwa" style="width: 95%;">High</div>
+                <div class="bar-fill fill-commercial" style="width: 15%;">Low</div>
+            </div>
+        </div>
+
+        <!-- ERRC Grid -->
+        <h3 style="margin-top: 40px;">ERRC Grid for Innovation</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 25%;">Action</th>
+                    <th>Factors</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>ELIMINATE</strong></td>
+                    <td>Artificial flavors, Preservatives, Single-use plastic packaging</td>
+                </tr>
+                <tr>
+                    <td><strong>REDUCE</strong></td>
+                    <td>Excessive sweetness, Supply chain complexity</td>
+                </tr>
+                <tr>
+                    <td><strong>RAISE</strong></td>
+                    <td>Quality of ingredients, Freshness, Health benefits, Cultural identity, Transparency</td>
+                </tr>
+                <tr>
+                    <td><strong>CREATE</strong></td>
+                    <td>Unique Filipino-inspired flavor profile, 100% Eco-friendly packaging, Direct-to-consumer educational model</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- FINAL CONCLUSION (Image removed) -->
+    <div class="section-header">
+        <h2>The Future of Dessert</h2>
+    </div>
+
+    <p style="text-align: center; font-size: 22px; margin-bottom: 30px;">By bringing the humble <em>Buwa</em> to the spotlight, we are not just selling ice cream. We are offering a slice of nature, a taste of authentic culture, and a step toward a healthier, more sustainable future.</p>
+
+    <footer class="article-footer">
+        HM-501
+    </footer>
+
+</div>
+
+</body>
+</html>
